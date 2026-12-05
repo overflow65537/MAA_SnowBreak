@@ -322,8 +322,7 @@
     "./tasks/妮塔之邀.json",
     "./tasks/限时活动-异星守护.json",
     "./tasks/限时活动-增益试炼.json",
-    "./tasks/限时活动-蜃梦笔谈.json",
-    "./tasks/选项_选择章节.json"
+    "./tasks/限时活动-蜃梦笔谈.json"
   ],
   "option": {
     "跳过分辨率警告": {
