@@ -180,6 +180,9 @@
   ~~本项目是一个基于WPF框架开发的用户界面，旨在提供类似于MaaPiCli的功能~~
 - [MFW-CFA](https://github.com/overflow65537/MFW-PyQt6)
   一个基于PySide6的MAAFramework图形化操作界面
+- [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp)
+  MaaFramework 的通用 Android GUI | A general-purpose Android GUI for MaaFramework
+
 
 ### 思路灵感
 
