@@ -1,199 +1,75 @@
-<!-- markdownlint-disable MD033 MD041 -->
+# ⚰️ RIP
 
-<p align="center">
-  <img alt="LOGO" src="logo.png" width="256" height="256" />
-</p>
+**「尘白禁区」**
 
-<div align="center">
+---
 
-# MAA_SnowBreak
+本项目因游戏《尘白禁区》停止实质性内容更新、长期处于“开服但不更新”状态，已转为**归档状态**，不再维护更新。
 
-基于全新架构的 尘白禁区 小助手。图像技术 + 模拟控制，解放双手！
-由 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 强力驱动！
+---
 
-</div>
+## 📋 项目背景
 
-<p align="center">
-  <img alt="license" src="https://img.shields.io/github/license/overflow65537/MAA_SnowBreak">
-  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-blueviolet">
-  <img alt="commit" src="https://img.shields.io/github/commit-activity/m/overflow65537/MAA_SnowBreak">
-  <img alt="mirrorchyan_rid" src="https://img.shields.io/badge/mirrorchyan_rid-MAA__SnowBreak-orange">
-</p>
+《尘白禁区》（Snowbreak: Containment Zone）是一款由西山居狸花猫工作室开发的轻科幻3D第三人称射击手游，于 **2023 年 7 月 20 日**正式公测。游戏以近未来末世为背景，玩家扮演“海姆达尔部队”的分析员，与队员共同对抗神秘巨型人形生物“泰坦”。作为一款二次元题材射击游戏，它在公测初期表现不佳后，凭借对玩家的服务诚意与持续运营投入完成逆袭，2024 年一度冲上 iOS 免费榜第 3 位，同年全年营收超十亿，成为西山居开拓二次元赛道的核心产品。
 
-## 免责条款
+---
 
-- 本资源按“现状”提供，不附带任何形式的明示或暗示担保。使用者需自行承担所有风险。
-- 作者不对因使用本资源而导致的任何直接、间接或结果性损失承担责任。
-- 本资源为独立组件，其MIT许可证不传染，也不受与之集成的其他软件许可证的影响。
-- 基于本资源进行的任何商业行为均与原作者无关，使用者不得暗示任何官方关联或认可。
+## 🕯️ 停服与复服始末
 
-## 主要功能
+2026 年 2 月 24 日，游戏官宣与中国邮政开启“笺定恒约”主题联动，计划在北京、上海、成都等五城开展线下快闪活动。因游戏角色设计长期被指“擦边”“低俗”，联动消息迅速引发舆论争议。2 月 26 日，游戏官方宣布终止全部线下活动及礼盒发售，中国邮政亦证实已下架相关宣传物料。
 
-- 启动/关闭游戏
-- 收取赠送感知
-- 升级枪械
-- 领取邮件
-- 商店自动购买指定物品[物品列表](docs/物品列表.md)
-- 领取体力
-- 精神拟境自动评测
-- 日常作战和活动作战
-- 刷天启碎片
-- 领取凭证和任务奖励
-- 自动信源研析
-- 基地疗愈
-- 钓鱼
-- 心动水弹
-- 猜心对局
-- 异星守护
-- 悖论迷宫（验证战场）
-- 蜃梦笔谈
+2026 年 **3 月 2 日 23:59**，游戏服务器正式关闭。官方发布停机维护公告，仅以“数据量较大，维护周期可能相对较长”解释，**未给出任何明确的复服时间**。随后，B 站等平台的官方账号被大量清空，国际服同步停机维护。
 
-## 注意事项
+此后官方失联一个多月，不发布任何公告，不开放退款渠道，客服拒不回应。这一系列操作与狸花猫工作室前作《双生视界》的“停服三部曲”——停服修改→重新开服流水归零→最终关服——如出一辙。当时舆论普遍认为游戏已走向终结。
 
-- 安卓端：~~模拟器必须为mumu模拟器~~任意模拟器皆可（赞美lhm）,如果出现部分任务无法完成,请切换1280*720(240DPI)
-- 桌面端：需要使用管理员权限启动
-- PlayCover端：支持,但没有测试,如果有问题请反馈
-- 打开后无法运行首先尝试安装运行库 [https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170](https://learn.microsoft.com/zh-cn/cpp/windows/latest-supported-vc-redist?view=msvc-170)
-- 反馈 QQ 群：980583911
+**转折出现在 2026 年 5 月 8 日 14:00**。停服 66 天后，游戏正式重新开服，开启“暖风拂境”限时活动，并发放自选五星角色、五星武器及大量抽卡券作为补偿，日服同步回归。
 
-## 使用说明
+然而复服并未带来真正的复苏。重新开服后，大量角色皮肤与互动内容遭到收紧调整，付费内容被修改，引发玩家不满。**重新开服仅一个月后，项目大幅收缩**：外包人员遭遣散，国内外运营与研发团队同步缩编，产能断崖式下滑。
 
-下载地址：[https://github.com/overflow65537/MAA_SnowBreak/releases](https://github.com/overflow65537/MAA_SnowBreak/releases)  
-另一种UI的版本  [MXU版本](https://github.com/steven42121/MAA_SnowBreak)
+2026 年 6 月 11 日，官方宣布新版本**无限期延期**，仅靠每日发放数据金勉强维持。7 月 15 日，游戏进行了一次不停机更新，内容仅为**老角色复刻**，无任何新版本或周年庆内容，活动持续至 8 月 20 日，此后官方再未公布明确的后续更新规划。
 
-### Android
+简而言之：**服务器还开着，但游戏已经死了。**
 
-- 下载 `MSBA-android-vXXX-debug.apk` 并安装（需允许「安装未知来源应用」）。
-- 包名：`com.overflow65537.maafw.snowbreak`；由 [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp) 外壳打包，资源与 `interface.json` 在构建期固定进包，换资源要重新出包。
-- 需要 Shizuku 或 root 授权，授权与后续操作见 [MaaFwApp 使用说明](https://github.com/Aliothmoon/MaaFwApp#使用已打包的应用)；首次启动按引导授予通知、电池优化白名单。
-- 对应的是安卓端《尘白禁区》，桌面端配置（Win32 控制器、登录器）在手机上不适用。
-- CI 只产出 debug 变体（不接正式签名）；后续若换成正式签名包，需要先卸载 debug 版再安装。
+---
 
-### Windows
+## 📦 关于本项目
 
-- 对于绝大部分用户，请下载 `MSBA-win-x86_64-vXXX.zip`
-- 若确定自己的电脑是 arm 架构，请下载 `MSBA-win-aarch64-vXXX.zip`
-- 解压后运行 `MFW.exe` 即可
+本仓库包含的《尘白禁区》相关工具，是维护者在游戏运营期间，出于对游戏的热爱而开发的一系列辅助工具。
 
-### macOS
+这些代码是青春的印记，是熬夜写下的代码，是和玩家朋友们一起讨论时的热情。**代码可以归档，但记忆不会。**
 
-- 若您的 Mac 采用 Intel 处理器，请下载 `MSBA-macos-x86_64-vXXX.tar.gz`
-- 若您的 Mac 采用 M1、M2 等 ARM 处理器，请下载 `MSBA-macos-aarch64-vXXX.tar.gz`
-- 使用方法如下：
-  1. 打开终端，解压下载的压缩包，您有以下三种解压方式可供选择：
+---
 
-      **选项 1：解压到系统目录（需管理员权限）**
-      此方式将把程序解压到系统目录，需要输入管理员密码获取权限。
+## 💬 写在最后
 
-      ```zsh
-      sudo mkdir -p /usr/local/bin/MSBA
-      sudo tar -xzf <下载的MSBA压缩包路径> -C /usr/local/bin/MSBA
-      ```
+从年入十亿到停服 66 天再复服，从团队缩编到新版本无限期延期、周年庆迟迟不至，这款游戏经历了一个产品能经历的全部起伏。它没有以一场干脆的关服收场，而是停在了一种更漫长、更沉默的状态里——服务器亮着，补偿发过，偶尔复刻一个老角色，但新内容、新版本、新的期待，都已经停了。
 
-      **选项 2：解压到用户目录（推荐）**
-      该方式无需管理员权限，操作简便且便于管理个人文件。
+当一款游戏因角色设计争议被推上风口浪尖，又因圈层对立而陷入无解死局时，真正的受害者从来不是任何一方玩家，而是所有曾倾注心血于其上的人——开发者、创作者、还有我们这些默默维护工具的普通玩家。
 
-      ```zsh
-      mkdir -p ~/MSBA
-      tar -xzf <下载的MSBA压缩包路径> -C ~/MSBA
-      ```
+—— Maa_SnowBreak 维护者
 
-      **选项 3：直接解压到下载目录（不推荐）**
-      这种方式操作快捷，但可能会导致 `Downloads` 文件夹文件杂乱。您只需双击下载的 MSBA 压缩包，即可在同级目录自动解压。
+---
 
-  2. 进入解压目录并运行程序：
-      - 根据上一步选择的解压方式操作：
-          - 若选择选项 1 ，在终端中执行以下命令打开程序目录：
+## 🔗 链接
 
-          ```zsh
-          open /usr/local/bin/MSBA
-          ```
+- 游戏官网  [尘白禁区](https://www.cbjq.com/)
+- 百度百科：[尘白禁区](https://wapbaike.baidu.com/item/尘白禁区/60274797)
+- 中文维基：[尘白禁区](https://zh.wikipedia.org/wiki/%E5%B0%98%E7%99%BD%E7%A6%81%E5%8C%BA)
 
-          - 若选择选项 2，在终端中执行以下命令打开程序目录：
+---
 
-          ```zsh
-          open ~/MSBA
-          ```
+<details>
+<summary>📎 附录：原工具使用说明（已失效，仅存档）</summary>
 
-          - 若选择选项 3，直接双击解压后的文件夹进入。
-      - 找到 `MFW` 程序并双击运行。
+> 以下内容为游戏运营期间的工具说明，随游戏停止更新已不再维护，仅供存档参考。
 
-  ⚠️Gatekeeper 安全提示处理：
-  在 macOS 10.15 (Catalina) 及更高版本中，Gatekeeper 可能会阻止运行未签名的应用程序。若遇到“无法打开，因为无法验证开发者”,或者“已损坏”等错误，请使用以下命令移除隔离属性：
+Windows / macOS / Linux 的安装步骤、Android APK 的构建与使用、目录结构与自行构建方式等，完整原文见 [README.legacy.md](./README.legacy.md)。
 
-  ```zsh
-  sudo xattr -rd com.apple.quarantine /usr/local/bin/MSBA/*
-  # 若选择选项 2，解压到用户目录，使用以下命令：xattr -rd com.apple.quarantine ~/MSBA/*
-  # 若选择选项 3，直接解压到下载目录，使用以下命令：xattr -rd com.apple.quarantine <下载目录>/MSBA/*
+</details>
 
+---
 
-### Linux
+*本仓库自归档之日起仅供存档纪念。*
 
-~~用 Linux 的大佬应该不需要我教~~
-
-## 视频教程
-
-- 教程: [https://www.bilibili.com/video/BV1v2hFe8Esv/](https://www.bilibili.com/video/BV1v2hFe8Esv/)
-- 计划任务教程: [https://www.bilibili.com/video/BV1Nuh2eGEwG/](https://www.bilibili.com/video/BV1Nuh2eGEwG/)
-
-## How to build
-
-**如果你要编译源码才看这节，否则直接 [下载](https://github.com/overflow65537/MAA_SnowBreak/releases) 即可**
-
-0. 完整克隆本项目及子项目（含 OCR 模型子模块）
-
-   ```bash
-   git clone --recursive https://github.com/overflow65537/MAA_SnowBreak.git
-   ```
-
-   若已克隆但未拉取子模块，可执行：
-
-   ```bash
-   git submodule update --init --recursive
-   ```
-
-1. 安装
-
-   ```bash
-   python ./tools/ci/install.py
-   ```
-
-生成的二进制及相关资源文件在 `install` 目录下
-
-## 开发相关
-
-- [MaaFramework 快速开始](https://github.com/MaaAssistantArknights/MaaFramework/blob/main/docs/zh_cn/1.1-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B.md)
-
-## Join us
-
-- 交流反馈 QQ 群：980583911
-- MaaFramework 开发交流 QQ 群: 595990173
-
-## 鸣谢
-
-### 开源库
-
-- [MaaFramework](https://github.com/MaaXYZ/MaaFramework)
-  基于图像识别的自动化黑盒测试框架 | An automation black-box testing framework based on image recognition
-- ~~[MFAWPF](https://github.com/SweetSmellFox/MFAWPF)~~
-  ~~本项目是一个基于WPF框架开发的用户界面，旨在提供类似于MaaPiCli的功能~~
-- [MFW-CFA](https://github.com/overflow65537/MFW-PyQt6)
-  一个基于PySide6的MAAFramework图形化操作界面
-
-### 思路灵感
-
-- [SnowbreakAutoAssistant](https://github.com/LaoZhuJackson/SnowbreakAutoAssistant)
-  PC自动玩尘白，自动化代理，尘白禁区助手，自动钓鱼，信源解析，水弹，异星守护，迷宫
-  **MAA_SnowBreak 参考了该项目中钓鱼程序实现思路，但未使用其任何源代码。**
-- [cbjq](https://github.com/CmdBlockZQG/cbjq)
-  尘白禁区 信源研析小工具
-  **MAA_SnowBreak 参考了该项目中信源研析程序实现思路，但未使用其任何源代码。**
-
-### 开发者
-
-感谢以下开发者对 MAA_SnowBreak 作出的贡献（[AUTHORS.md](AUTHORS.md)）：
-
-<a href="https://github.com/overflow65537/MAA_SnowBreak/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=overflow65537/MAA_SnowBreak&max=1000" alt="Contributors to MAA_SnowBreak"/>
-</a>
+*R.I.P. 2023.07.20 — 2026.03.02（名义停服）*
+*实际状态：2026.05.08 复服，此后停止实质性更新*
