@@ -6,6 +6,7 @@ on:
       - "main"
     paths:
       - ".github/workflows/check.yml"
+      - ".github/android/**"
       - "interface.json"
       - "resource/**"
       - "tasks/**"
@@ -16,6 +17,7 @@ on:
       - "**"
     paths:
       - ".github/workflows/check.yml"
+      - ".github/android/**"
       - "interface.json"
       - "resource/**"
       - "tasks/**"
@@ -64,3 +66,7 @@ jobs:
         run: |
           python -m pip install jsonschema==4.26.0 referencing==0.37.0
           python tools/ci/validate_schema.py
+
+      - name: Check Android PI Profile
+        run: |
+          python tools/ci/check_android_pi_profile.py

@@ -1,0 +1,49 @@
+# MaaFwApp 的 Project Interface 打包配方（Android 出包用）。
+# 所有相对路径均以本文件所在目录（.github/android）为基准；字段语义见 MaaFwApp 的
+# build-logic/…/BuildProfile.kt 与 INTEGRATION.md。
+assets: ../..
+
+# 写了 include 就完全以配方为准（不会回落 MaaFwApp 的默认列表），所以 interface.json
+# 里 import 的分片目录必须逐个列进来：桌面端的 tools/ci/install.py 是整目录复制，
+# 这里漏一个目录，Android 上就会把整片 option/setting 静默跳过。
+include:
+  - interface.json
+  - tasks/**
+  - resource/**
+  - agent/**
+  - logo.png
+  - LICENSE
+  - CONTACT.md
+  - DISCLAIMER.md
+
+# Android 只使用 interface.json 中 type: Adb 的控制器（Adb控制器）。下面三个资源目录
+# 只挂在 Win32 / PlayCover 控制器上（attach_resource_path / resource[].controller），
+# 设备上不会被加载，打进去只是白占体积。
+exclude:
+  - resource/PC/**
+  - resource/Launcher/**
+  - resource/playcover/**
+
+agent:
+  sourceDir: ../../build-android/agent-dist
+  abi:
+    - arm64-v8a
+    - x86_64
+  runtimes:
+    - location: bundle
+      executable: bin/python3
+      args:
+        - -u
+        - agent/main.py
+      env:
+        PYTHONHOME: "{bundle}/prefix"
+        PYTHONPATH: "{bundle}/site-packages/pure.zip:{bundle}/site-packages"
+        LD_LIBRARY_PATH: "{bundle}/prefix/lib:{nativeLibs}"
+        MAAFW_BINARY_PATH: "{nativeLibs}"
+
+# 不写 update.mirrorchyanRid：沿用 interface.json 里的 MAA_SnowBreak。
+# Mirror酱没有为 Android 单独登记项目 id，等登记后再在这里覆盖成 MAA_SnowBreak_MaaFwApp。
+app:
+  id: snowbreak
+  label: 尘白禁区小助手
+  icon: ../../logo.png

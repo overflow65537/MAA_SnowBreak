@@ -8,6 +8,7 @@ on:
       - "**"
     paths:
       - ".github/workflows/install.yml"
+      - ".github/android/**"
       - "tools/ci/install.py"
       - "agent/**"
       - "resource/**"
@@ -19,6 +20,7 @@ on:
       - "**"
     paths:
       - ".github/workflows/install.yml"
+      - ".github/android/**"
       - "tools/ci/install.py"
       - "agent/**"
       - "resource/**"
@@ -198,9 +200,105 @@ jobs:
           name: MSBA-${{ matrix.platform }}-${{ matrix.arch }}
           path: "install"
 
+  android:
+    name: Build Android APK
+    needs: [meta]
+    runs-on: ubuntu-latest
+    env:
+      # Aliothmoon/MaaFwApp main @ 2026-11-24
+      MAAFWAPP_REF: 1736e50deef562dc7bc0addf7c232a64897b55ac
+      MAAFRAMEWORK_TAG: v5.14.2
+      PI_PROFILE: ${{ github.workspace }}/.github/android/pi-profile.yaml
+
+    steps:
+      - name: Checkout MAA_SnowBreak
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          # OCR 模型在 resource/base/model 子模块里，不进包的话设备上没有识别模型
+          submodules: true
+
+      - name: Checkout MaaFwApp
+        uses: actions/checkout@v6
+        with:
+          repository: Aliothmoon/MaaFwApp
+          ref: ${{ env.MAAFWAPP_REF }}
+          path: build-android/MaaFwApp
+          fetch-depth: 1
+
+      - name: Use MAA_SnowBreak version for the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          # MaaFwApp 从当前 Git 仓库生成 versionCode/versionName。移除嵌套 checkout
+          # 的 Git 元数据后，它会向上使用 MAA_SnowBreak 的提交数与标签。
+          rm -rf build-android/MaaFwApp/.git
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Configure MAA_SnowBreak Android package name
+        shell: bash
+        run: python .github/android/patch_maafwapp.py build-android/MaaFwApp
+
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Cache Android runtimes
+        uses: actions/cache@v5
+        with:
+          path: |
+            build-android/MaaFwApp/.maa-cache
+            build-android/MaaFwApp/.maafw
+          key: android-runtime-${{ runner.os }}-${{ env.MAAFRAMEWORK_TAG }}-${{ env.MAAFWAPP_REF }}
+
+      - name: Prepare MaaFramework and Python agent
+        working-directory: build-android/MaaFwApp
+        shell: bash
+        env:
+          # scripts/setup_maa_framework.py 会访问 api.github.com 取 MaaFramework 发布物，
+          # 匿名请求只有 60 次/小时的共享 IP 限额，容易 403。优先用专用 PAT（MAAFW_TOKEN），
+          # 没配置时退回 Actions 自带的 GITHUB_TOKEN（对公开仓库同样能把限额提到 5000 次/小时）。
+          GITHUB_TOKEN: ${{ secrets.MAAFW_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          python scripts/setup_maa_framework.py --tag "$MAAFRAMEWORK_TAG"
+          python scripts/build_agent_bundle.py \
+            --out "$GITHUB_WORKSPACE/build-android/agent-dist" \
+            --abi arm64-v8a \
+            --abi x86_64 \
+            --requirements "$GITHUB_WORKSPACE/requirements.txt"
+
+      # 本仓库不做正式签名：release 变体没有 keystore 会产出未签名 APK（装不上），
+      # 所以固定出 debug 变体，由 Gradle 用自带的 debug keystore 签名，可直接安装。
+      - name: Build APK
+        working-directory: build-android/MaaFwApp
+        shell: bash
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew ":app:assembleDebug" --stacktrace
+
+          apk="$(find app/build/outputs/apk/debug -maxdepth 1 -type f -name '*.apk' -print -quit)"
+          test -n "$apk"
+          mkdir -p "$GITHUB_WORKSPACE/android-dist"
+          cp "$apk" "$GITHUB_WORKSPACE/android-dist/MSBA-android-${{ needs.meta.outputs.tag }}-debug.apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MSBA-android
+          path: android-dist/*.apk
+          if-no-files-found: error
+
   release:
     if: ${{ needs.meta.outputs.is_release == 'true' }}
-    needs: [meta, build, changelog]
+    needs: [meta, build, android, changelog]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v7
@@ -208,15 +306,31 @@ jobs:
           path: assets
 
       - run: |
+          set -euo pipefail
           cd assets
+          tag="${{ needs.meta.outputs.tag }}"
           for f in *; do
-            if [[ $f == *"macos"* ]]; then
-              find $f -type f -name "maapicli" -exec chmod +x {} \; 2>/dev/null || true
-              find $f -type f -name "MFW" -exec chmod +x {} \; 2>/dev/null || true
-              find $f -type f -name "MFWUpdater" -exec chmod +x {} \; 2>/dev/null || true
-              tar -cpzf $f-${{ needs.meta.outputs.tag }}.tar.gz -C $f .
+            [[ -d "$f" ]] || continue
+            if [[ "$f" == *"macos"* ]]; then
+              find "$f" -type f -name "maapicli" -exec chmod +x {} \; 2>/dev/null || true
+              find "$f" -type f -name "MFW" -exec chmod +x {} \; 2>/dev/null || true
+              find "$f" -type f -name "MFWUpdater" -exec chmod +x {} \; 2>/dev/null || true
+              tar -cpzf "$f-${tag}.tar.gz" -C "$f" .
+            elif [[ "$f" == *"android"* ]]; then
+              # APK 是发布资产本体，不再二次打包
+              found=0
+              for apk in "$f"/*.apk; do
+                [[ -f "$apk" ]] || continue
+                mv "$apk" .
+                found=1
+              done
+              if [[ "$found" -eq 0 ]]; then
+                echo "missing APK in $f"
+                ls -la "$f"
+                exit 1
+              fi
             else
-              (cd $f && zip -r ../$f-${{ needs.meta.outputs.tag }}.zip .)
+              (cd "$f" && zip -r "../$f-${tag}.zip" .)
             fi
           done
 

@@ -16,7 +16,7 @@
 <p align="center">
   <img alt="license" src="https://img.shields.io/github/license/overflow65537/MAA_SnowBreak">
   <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white">
-  <img alt="platform" src="https://img.shields.io/badge/platform-Windows-blueviolet">
+  <img alt="platform" src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-blueviolet">
   <img alt="commit" src="https://img.shields.io/github/commit-activity/m/overflow65537/MAA_SnowBreak">
   <img alt="mirrorchyan_rid" src="https://img.shields.io/badge/mirrorchyan_rid-MAA__SnowBreak-orange">
 </p>
@@ -61,6 +61,14 @@
 
 下载地址：[https://github.com/overflow65537/MAA_SnowBreak/releases](https://github.com/overflow65537/MAA_SnowBreak/releases)  
 另一种UI的版本  [MXU版本](https://github.com/steven42121/MAA_SnowBreak)
+
+### Android
+
+- 下载 `MSBA-android-vXXX-debug.apk` 并安装（需允许「安装未知来源应用」）。
+- 包名：`com.overflow65537.maafw.snowbreak`；由 [MaaFwApp](https://github.com/Aliothmoon/MaaFwApp) 外壳打包，资源与 `interface.json` 在构建期固定进包，换资源要重新出包。
+- 需要 Shizuku 或 root 授权，授权与后续操作见 [MaaFwApp 使用说明](https://github.com/Aliothmoon/MaaFwApp#使用已打包的应用)；首次启动按引导授予通知、电池优化白名单。
+- 对应的是安卓端《尘白禁区》，桌面端配置（Win32 控制器、登录器）在手机上不适用。
+- CI 只产出 debug 变体（不接正式签名）；后续若换成正式签名包，需要先卸载 debug 版再安装。
 
 ### Windows
 

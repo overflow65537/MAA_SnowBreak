@@ -443,6 +443,10 @@ enc_temp_folder/*
 build
 install
 
+# Android 出包（MaaFwApp 嵌套 checkout、框架缓存与 APK 产物）
+build-android
+android-dist
+
 # Tools
 tools/ImageCropper/**/*.png
 maapicli.spec
